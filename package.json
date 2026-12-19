@@ -16,6 +16,7 @@
     "ai:eval": "npx promptfoo eval -j 1 -c ai-testing/promptfoo/promptfooconfig.yaml -o reports/promptfoo-results.json",
     "ai:redteam": "npx promptfoo redteam run -j 1 -c ai-testing/promptfoo/redteam.yaml -o reports/redteam-results.json",
     "ai:report": "npx playwright show-report reports/playwright-report",
+    "ai:genie-report": "powershell -Command \"Start-Process 'reports/ai-genie-report/index.html'\"",
     "ai:eval:view": "npx promptfoo view"
   },
   "devDependencies": {

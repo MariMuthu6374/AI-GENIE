@@ -21,6 +21,7 @@ export default defineConfig({
     ['html', { outputFolder: 'reports/playwright-report', open: 'never' }],
     ['json', { outputFile: 'reports/playwright-results.json' }],
     ['junit', { outputFile: 'reports/junit-results.xml' }],
+    ['./ai-testing/reporting/AiGenieReportGenerator.ts'],
   ],
   use: {
     baseURL: ERP_URL,

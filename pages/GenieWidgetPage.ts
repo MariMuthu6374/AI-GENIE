@@ -71,6 +71,9 @@ export class GenieWidgetPage {
 
     const httpStatus = chatResponse.status();
     const rawSse = await chatResponse.text().catch(() => '');
+    if (httpStatus >= 400) {
+      throw new Error(`Genie ChatStream returned HTTP ${httpStatus}: ${rawSse.slice(0, 300)}`);
+    }
     const parsed = parseGenieSse(rawSse);
 
     const latestAssistant = this.assistantRows.nth(prevAssistantCount);
