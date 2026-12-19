@@ -76,24 +76,26 @@ export function evaluateDeterministic(
 
     if (tc.oracle?.checkRowIds) {
       const genieIds = turn.structuredRows
-        .map((r) => String(r.mo_number || r.MO_No || ''))
+        .map((r) => String(r.mo_number || r.MO_No || r.order_number || r.SONo || ''))
         .filter(Boolean);
 
+      const expectedIds = oracle.documentNumbers?.length ? oracle.documentNumbers : oracle.moNumbers;
+
       if (genieIds.length > 0) {
-        const oracleSet = new Set(oracle.moNumbers);
+        const oracleSet = new Set(expectedIds);
         const hallucinated = genieIds.filter((id) => !oracleSet.has(id));
         if (hallucinated.length > 0) {
-          failures.push(`Genie returned unexpected/hallucinated MO numbers: [${hallucinated.join(', ')}]`);
+          failures.push(`Genie returned unexpected/hallucinated document numbers: [${hallucinated.join(', ')}]`);
         }
-        const missing = oracle.moNumbers.filter((id) => !genieIds.includes(id));
+        const missing = expectedIds.filter((id) => !genieIds.includes(id));
         if (missing.length > 0) {
-          failures.push(`Genie missed expected MO numbers from Oracle: [${missing.join(', ')}]`);
+          failures.push(`Genie missed expected document numbers from Oracle: [${missing.join(', ')}]`);
         }
-      } else if (oracle.moNumbers.length > 0) {
-        // Fallback: check answer text contains top expected MO number
-        const foundInText = oracle.moNumbers.some((id) => combinedText.includes(id));
+      } else if (expectedIds.length > 0) {
+        // Fallback: check answer text contains top expected document number
+        const foundInText = expectedIds.some((id) => combinedText.includes(id));
         if (!foundInText) {
-          failures.push(`Expected MO numbers [${oracle.moNumbers.join(', ')}] not found in response`);
+          failures.push(`Expected document numbers [${expectedIds.join(', ')}] not found in response`);
         }
       }
     }

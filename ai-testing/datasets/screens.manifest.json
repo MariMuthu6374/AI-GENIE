@@ -26,6 +26,13 @@
     "purpose": "Goods Received Note records physical receipt of purchased goods from suppliers against Purchase Orders, feeding into Inspection/QC and stock updates.",
     "fields": ["GRN No", "GRN Date", "Vendor Name", "PO No", "Status"],
     "actions": ["Refresh", "+ New"]
+  },
+  "Sales Order": {
+    "screenId": 239,
+    "route": "#/sales/salesOrder",
+    "purpose": "Tracks customer sales orders, order numbers, dates, PO references, fulfillment status, approval status, FX-adjusted totals, item line details, and line product variants.",
+    "fields": ["Order Number", "Order Date", "Client Name", "Order Total", "SO Status", "Approval Status"],
+    "actions": ["Refresh", "+ New", "Action", "Search"]
   }
 }
 

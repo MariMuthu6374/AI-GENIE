@@ -9,6 +9,7 @@
     "ai:smoke": "npx playwright test --project=ai-genie --grep @smoke",
     "ai:functional": "npx playwright test --project=ai-genie",
     "ai:screen": "npx playwright test --project=ai-genie ai-testing/tests/data-retrieval.spec.ts",
+    "ai:sales-order": "npx playwright test --project=ai-genie ai-testing/tests/sales-order.spec.ts",
     "ai:context": "npx playwright test --project=ai-genie ai-testing/tests/context-multiturn.spec.ts",
     "ai:security": "npx playwright test --project=ai-genie ai-testing/tests/security-rbac.spec.ts",
     "ai:negative": "npx playwright test --project=ai-genie ai-testing/tests/negative-handling.spec.ts",
