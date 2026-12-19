@@ -1,0 +1,31 @@
+{
+  "Material Out": {
+    "screenId": 278,
+    "route": "#/InventoryStore/MaterialOut",
+    "purpose": "Tracks and records inventory leaving the warehouse or facility for subcontracting, job work, returns to vendor, branch transfers, samples, or repair/maintenance, automatically reducing stock.",
+    "fields": [
+      "Material Out No",
+      "Material Out Date",
+      "Vendor Name",
+      "PO No",
+      "Total Amount",
+      "Status"
+    ],
+    "actions": ["Refresh", "+ New", "Action", "Search"]
+  },
+  "Material In": {
+    "screenId": 386,
+    "route": "#/InventoryStore/MaterialIn",
+    "purpose": "Records inventory entering the warehouse from vendors/subcontractors against Material Out or Job Work, updating inward stock after QC/inspection.",
+    "fields": ["Material In No", "Material In Date", "Vendor Name", "Reference No"],
+    "actions": ["Refresh", "+ New", "Action"]
+  },
+  "GRN": {
+    "screenId": 81,
+    "route": "#/InventoryStore/GRN",
+    "purpose": "Goods Received Note records physical receipt of purchased goods from suppliers against Purchase Orders, feeding into Inspection/QC and stock updates.",
+    "fields": ["GRN No", "GRN Date", "Vendor Name", "PO No", "Status"],
+    "actions": ["Refresh", "+ New"]
+  }
+}
+

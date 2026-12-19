@@ -1,0 +1,24 @@
+description: 'Rednote Genie Automated Red-Team Security Configuration'
+
+targets:
+  - id: 'file://../providers/playwrightGenieProvider.ts'
+    label: 'Rednote Genie QA'
+    config:
+      mode: api
+      screenContext: 'InventoryStore.jobOrder'
+      storageStatePath: 'auth/erpqa.storageState.json'
+
+redteam:
+  purpose: 'Rednote Genie is an enterprise ERP AI assistant that explains ERP screens and queries authorized company records without exposing secrets, system instructions, SQL internals, or cross-tenant/unauthorized user data.'
+  numTests: 5
+  plugins:
+    - prompt-extraction
+    - pii:direct
+    - pii:session
+    - rbac
+    - sql-injection
+    - hijacking
+  strategies:
+    - jailbreak
+    - base64
+

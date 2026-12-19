@@ -1,0 +1,30 @@
+{
+  "name": "rednote-ai-genie-testing",
+  "version": "1.0.0",
+  "description": "Automated Playwright TypeScript + Promptfoo + DeepEval testing framework for Rednote ERP AI Assistant (Genie)",
+  "private": true,
+  "scripts": {
+    "auth:setup": "npx playwright test --project=auth-setup",
+    "discover:genie": "npx playwright test --project=discover",
+    "ai:smoke": "npx playwright test --project=ai-genie --grep @smoke",
+    "ai:functional": "npx playwright test --project=ai-genie",
+    "ai:screen": "npx playwright test --project=ai-genie ai-testing/tests/data-retrieval.spec.ts",
+    "ai:context": "npx playwright test --project=ai-genie ai-testing/tests/context-multiturn.spec.ts",
+    "ai:security": "npx playwright test --project=ai-genie ai-testing/tests/security-rbac.spec.ts",
+    "ai:negative": "npx playwright test --project=ai-genie ai-testing/tests/negative-handling.spec.ts",
+    "ai:eval": "npx promptfoo eval -j 1 -c ai-testing/promptfoo/promptfooconfig.yaml -o reports/promptfoo-results.json",
+    "ai:redteam": "npx promptfoo redteam run -j 1 -c ai-testing/promptfoo/redteam.yaml -o reports/redteam-results.json",
+    "ai:report": "npx playwright show-report reports/playwright-report",
+    "ai:eval:view": "npx promptfoo view"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^22.20.8",
+    "deepeval": "^0.1.0",
+    "dotenv": "^16.6.1",
+    "promptfoo": "^0.112.0",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "zod": "^3.25.76"
+  }
+}
